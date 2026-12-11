@@ -4,7 +4,7 @@
             "command": "wsl.exe",
             "args": [
                 "/usr/bin/php8.3",
-                "/home/dipesh/6CS056/Tutorial4/Tutorial4/artisan",
+                "/home/dipesh/6CS056/Tutorial4/Tutorial5/tutorial5/artisan",
                 "boost:mcp"
             ]
         }

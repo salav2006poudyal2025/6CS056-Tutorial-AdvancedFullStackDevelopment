@@ -2,51 +2,25 @@
 
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\TaskController;
 
 
-// Public routes
 Route::get('/', function () {
-    return redirect()->route('login');
+    return redirect('/tasks');
 });
 
 
-Route::get('/register', [AuthController::class, 'showRegister'])
-    ->name('register');
+Route::get('/tasks', [TaskController::class, 'index'])
+    ->name('tasks.index');
 
 
-Route::post('/register', [AuthController::class, 'register'])
-    ->name('register.submit');
+Route::post('/tasks', [TaskController::class, 'store'])
+    ->name('tasks.store');
 
 
-Route::get('/login', [AuthController::class, 'showLogin'])
-    ->name('login');
+Route::get('/tasks/{task}/delete', [TaskController::class, 'delete'])
+    ->name('tasks.delete');
 
 
-Route::post('/login', [AuthController::class, 'login'])
-    ->name('login.submit');
-
-
-// Routes accessible only to authenticated users
-Route::middleware('auth')->group(function () {
-
-
-    Route::get('/dashboard', [AuthController::class, 'dashboard'])
-        ->name('dashboard');
-
-
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
-
-
-});
-
-Route::middleware(['auth', 'role:admin'])->group(function () {
-
-
-    Route::get('/admin', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
-
-
-});
+Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])
+    ->name('tasks.destroy');
